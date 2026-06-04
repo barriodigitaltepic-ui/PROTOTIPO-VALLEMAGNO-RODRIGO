@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Privato | Terra Vida Coto Valle Magno</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  html{scroll-behavior:smooth;}
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    font-family:'Montserrat',sans-serif;
+    background:#f2f6f0;
+    color:#173b25;
+    font-size:18px;
+    line-height:1.7;
+  }
+
+  .hero{
+    min-height:100vh;
+    background:url('images/privato-hero.jpg') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    color:white;
+  }
+
+  .overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to bottom, rgba(0,45,20,.35), rgba(0,25,10,.88));
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    padding:30px;
+  }
+
+  .logo{
+    width:200px;
+    margin-bottom:25px;
+  }
+
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:76px;
+    color:#fff;
+    margin:10px 0;
+  }
+
+  h2{
+    font-family:'Playfair Display',serif;
+    font-size:42px;
+    color:#0f4d2a;
+    text-align:center;
+    margin-bottom:20px;
+  }
+
+  h3{
+    color:#0f4d2a;
+    font-size:26px;
+  }
+
+  .sub{
+    font-size:22px;
+    letter-spacing:2px;
+    color:#d7f5df;
+  }
+
+  .section{
+    padding:90px 8%;
+    max-width:1400px;
+    margin:auto;
+  }
+
+  .section-verde{
+    background:
+    linear-gradient(rgba(242,246,240,.96),rgba(242,246,240,.96)),
+    url('images/hoja-pattern.png');
+    background-size:cover;
+    background-position:center;
+  }
+
+  .card{
+    background:#fff;
+    color:#173b25;
+    border-radius:22px;
+    padding:40px;
+    box-shadow:0 18px 45px rgba(0,0,0,.12);
+    border:1px solid rgba(15,77,42,.15);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+    margin-top:35px;
+  }
+
+  .price-box{
+    margin:30px auto;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+
+  .price{
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.45);
+    padding:18px 30px;
+    border-radius:40px;
+    font-size:22px;
+    font-weight:700;
+    color:#fff;
+  }
+
+  .btn{
+    display:inline-block;
+    margin:10px;
+    padding:16px 34px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:700;
+    background:#0f4d2a;
+    color:#fff;
+    transition:.3s;
+  }
+
+  .btn:hover{
+    transform:scale(1.05);
+    background:#176b3a;
+  }
+
+  .secondary{
+    background:transparent;
+    border:1px solid #fff;
+  }
+
+  .lista{
+    padding-left:22px;
+  }
+
+  .model{
+    text-align:center;
+  }
+
+  .model h3{
+    margin-top:0;
+  }
+
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+  }
+
+  .gallery img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    cursor:pointer;
+  }
+
+  .full-img{
+    width:65%;
+    max-width:850px;
+    height:auto;
+    display:block;
+    margin:auto;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    cursor:pointer;
+  }
+
+  .full-img-wide{
+    width:100%;
+    max-width:1200px;
+    height:auto;
+    display:block;
+    margin:auto;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    cursor:pointer;
+  }
+
+  .level-img{
+    width:100%;
+    height:260px;
+    object-fit:contain;
+    background:#f7f7f7;
+    border-radius:16px;
+    margin-top:15px;
+    cursor:pointer;
+  }
+
+  .modal-img{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+  }
+
+  .modal-img img{
+    max-width:92%;
+    max-height:90%;
+    border-radius:15px;
+  }
+
+  .cerrar{
+    position:absolute;
+    top:20px;
+    right:40px;
+    font-size:50px;
+    color:white;
+    cursor:pointer;
+  }
+
+  footer{
+    background:#0f2f1e;
+    color:#d8e8dc;
+    text-align:center;
+    padding:55px 20px;
+  }
+
+  @media(max-width:768px){
+    h1{font-size:46px;}
+    h2{font-size:30px;}
+    .section{padding:70px 6%;}
+    .full-img{width:100%;}
+  }
+  </style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+
+    <img src="images/logo.png" class="logo" alt="Privato logo">
+
+    <h1>PRIVATO</h1>
+    <p class="sub">Departamentos | Coto Valle Magno</p>
+
+    <p>
+      Departamentos modernos, cómodos y funcionales diseñados para tu bienestar y el de tu familia.
+    </p>
+
+    <div class="price-box">
+      <div class="price">62.37 m² Construcción</div>
+      <div class="price">2 Recámaras</div>
+      <div class="price">1 Baño</div>
+    </div>
+
+    <a class="btn secondary" href="https://barriodigitaltepic-ui.github.io/TIERRA-VIVA-RODRIGO/">
+      Volver a Terra Vida
+    </a>
+
+  </div>
+</section>
+
+<section class="section section-verde">
+  <h2>Prototipo Privato</h2>
+
+  <div class="card" style="text-align:center;">
+    <p>
+      El modelo <strong>Privato</strong> es un concepto de departamentos dentro de <strong>Coto M Valle Magno</strong>, pensado para quienes buscan funcionalidad, comodidad y una excelente ubicación dentro de Terra Vida.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Características Principales</h2>
+
+  <div class="grid">
+    <div class="card model"><h3>2 Recámaras</h3><p>Espacios cómodos y funcionales para la vida diaria.</p></div>
+    <div class="card model"><h3>1 Baño Completo</h3><p>Diseño práctico para el día a día.</p></div>
+    <div class="card model"><h3>1 Estacionamiento</h3><p>Un cajón exclusivo por departamento.</p></div>
+    <div class="card model"><h3>62.37 m²</h3><p>Distribución eficiente y aprovechamiento inteligente.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Distribución del Departamento</h2>
+
+  <div class="card" style="text-align:center;">
+    <p>
+      Departamentos de un nivel con sala-comedor, cocina, dos recámaras, baño completo y patio de servicio.
+    </p>
+
+    <img src="images/privato-plano.jpg" class="full-img" alt="Plano Privato" onclick="abrirImagen(this.src)">
+  </div>
+</section>
+
+<section class="section section-verde">
+  <h2>Distribución por Nivel</h2>
+
+  <div class="grid">
+    <div class="card model">
+      <h3>Planta Baja</h3>
+      <p>Incluye jardín privado aproximado de 7.98 m².</p>
+      <img src="images/privato-planta-baja.jpg" class="level-img" alt="Planta baja Privato" onclick="abrirImagen(this.src)">
+    </div>
+
+    <div class="card model">
+      <h3>Segundo Nivel</h3>
+      <p>Distribución funcional con excelente aprovechamiento de espacios.</p>
+      <img src="images/privato-segundo-nivel.jpg" class="level-img" alt="Segundo nivel Privato" onclick="abrirImagen(this.src)">
+    </div>
+
+    <div class="card model">
+      <h3>Tercer Nivel</h3>
+      <p>Mayor privacidad y vistas abiertas del desarrollo.</p>
+      <img src="images/privato-tercer-nivel.jpg" class="level-img" alt="Tercer nivel Privato" onclick="abrirImagen(this.src)">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Amenidades de Coto Valle Magno</h2>
+
+  <div class="grid">
+    <div class="card model"><h3>Acceso Controlado</h3></div>
+    <div class="card model"><h3>Áreas Verdes</h3></div>
+    <div class="card model"><h3>Área de Juegos</h3></div>
+    <div class="card model"><h3>Canchas de Usos Múltiples</h3></div>
+    <div class="card model"><h3>Área de Asadores</h3></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Especificaciones Constructivas</h2>
+
+  <div class="card">
+    <ul class="lista">
+      <li>Vivienda en un nivel.</li>
+      <li>Construcción de 62.37 m².</li>
+      <li>Sala-comedor, cocina, dos recámaras, un baño y patio de servicio.</li>
+      <li>Un lugar de estacionamiento por departamento.</li>
+      <li>Jardín privado de 7.98 m² en departamentos de planta baja.</li>
+      <li>Cimentación a base de losa llena y contratrabes en concreto armado.</li>
+      <li>Losa de entrepiso de concreto armado.</li>
+      <li>Altura interior de 2.40 m en planta.</li>
+      <li>Aplanado con rastreado de yeso y pintura vinílica.</li>
+      <li>Huellas de concreto escobillado y pasto.</li>
+      <li>Ventanería de aluminio natural sin anodizar.</li>
+      <li>Puertas principal y secundaria Eucaplac.</li>
+      <li>Piso de cerámica color beige.</li>
+      <li>Lavabo sin pedestal en baño.</li>
+      <li>Inodoro de grado ecológico.</li>
+      <li>Mezcladoras cromadas en lavabo y tarja.</li>
+      <li>Accesorios de baño.</li>
+      <li>Tarja de acero inoxidable.</li>
+      <li>Lavadero prefabricado.</li>
+      <li>Tinaco de 750 litros.</li>
+      <li>Calentador de paso de 6 litros.</li>
+      <li>Preparación para tanque de gas estacionario (no incluye tanque).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Galería</h2>
+
+  <div class="gallery">
+    <img src="images/privato-1.jpg" alt="Privato imagen 1" onclick="abrirImagen(this.src)">
+    <img src="images/privato-2.jpg" alt="Privato imagen 2" onclick="abrirImagen(this.src)">
+    <img src="images/privato-3.jpg" alt="Privato imagen 3" onclick="abrirImagen(this.src)">
+    <img src="images/privato-4.jpg" alt="Privato imagen 4" onclick="abrirImagen(this.src)">
+    <img src="images/privato-5.jpg" alt="Privato imagen 5" onclick="abrirImagen(this.src)">
+    <img src="images/privato-6.jpg" alt="Privato imagen 6" onclick="abrirImagen(this.src)">
+    <img src="images/privato-7.jpg" alt="Privato imagen 7" onclick="abrirImagen(this.src)">
+    <img src="images/privato-8.jpg" alt="Privato imagen 8" onclick="abrirImagen(this.src)">
+    <img src="images/privato-9.jpg" alt="Privato imagen 9" onclick="abrirImagen(this.src)">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Master Plan Coto Valle Magno</h2>
+
+  <div class="card">
+    <img src="images/privato-masterplan.jpg" class="full-img-wide" alt="Master Plan Privato" onclick="abrirImagen(this.src)">
+  </div>
+</section>
+
+<section class="section">
+  <div class="card" style="text-align:center;">
+    <h2>Conoce Privato</h2>
+    <p>
+      Privato ofrece la combinación ideal entre ubicación, funcionalidad y comodidad. Una excelente opción para familias, profesionistas e inversionistas que buscan un espacio moderno dentro de una comunidad planeada y con amenidades para disfrutar todos los días.
+    </p>
+
+    <a class="btn" href="https://barriodigitaltepic-ui.github.io/TIERRA-VIVA-RODRIGO/">
+      Volver a Terra Vida
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>Torrez & Maldonado Real Estate Solutions</strong><br>
+  Especialistas en inversión y bienes raíces<br>
+  Puerto Vallarta • Riviera Nayarit • Tepic Nayarit
+</footer>
+
+<div id="modalImg" class="modal-img" onclick="cerrarImagen()">
+  <span class="cerrar">&times;</span>
+  <img id="imgGrande" alt="Imagen ampliada">
+</div>
+
+<script>
+  function abrirImagen(src){
+    document.getElementById("modalImg").style.display="flex";
+    document.getElementById("imgGrande").src=src;
+  }
+
+  function cerrarImagen(){
+    document.getElementById("modalImg").style.display="none";
+  }
+</script>
+
+</body>
+</html>
